@@ -26,6 +26,13 @@ caput $(hostname):LIVE:PREPCT 0
 # enable port 4210 stream
 echo STREAM_OPTS= >> /etc/sysconfig/acq400_streamd.conf
 
+case "$XRM_MODEL" in
+    XRM-INST-A|XRM-INST-B)
+        # Add INST-specific commands here
+        set.site 1 nacc 2
+        ;;
+esac
+
 # Tune WR clock phase
 set.site 11 si5326_tune_phase 1
 
