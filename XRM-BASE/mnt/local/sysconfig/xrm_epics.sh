@@ -46,5 +46,8 @@ export IN2SPY_cmd=/usr/local/bin/redis-acq400
 
 export MultiCastVerbose=1
 
+## -- Configure functions -- ##
+export ACQ400_PM_NLW=1234
+
 # redundant
 #export acq400_SOE_Strategy=LUT_FMT1

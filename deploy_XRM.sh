@@ -49,24 +49,28 @@ case "$SOURCE_SUBFOLDER" in
         PEERS="1,2"
         XRM_PM=0
         DEFAULT_SR=4000000
+	ACQ400_PM_NLW=524288
         ;;
     INST-B)
         MODEL_STR="XRM-INST-B"
         PEERS="1,2"
         XRM_PM=0
         DEFAULT_SR=4000000
+	ACQ400_PM_NLW=524288
         ;;
     MAGPS)
         MODEL_STR="XRM-MagPS"
         PEERS="1"
         XRM_PM=1
         DEFAULT_SR=100000
+	ACQ400_PM_NLW=131072
         ;;
     QPMS)
         MODEL_STR="XRM-QPMS"
         PEERS="1,2,3,4"
         XRM_PM=1
         DEFAULT_SR=100000
+	ACQ400_PM_NLW=524288
         ;;
     FMT_SIM|INST-B-ALLISON)
         STATIC_DEPLOY=true
@@ -247,6 +251,7 @@ else
     sed -i -E "s/([a-zA-Z0-9]+_)?XRMIOCnum/${NEW_VAR}/g" "$TARGET_FILE"
     sed -i -E "s/^#?export XRM_MODEL=\"${MODEL_STR}\"/export XRM_MODEL=\"${MODEL_STR}\"/g" "$TARGET_FILE"
     sed -i -E "s/^export XRM_PM=.*/export XRM_PM=${XRM_PM}/g" "$TARGET_FILE"
+    sed -i -E "s/^export ACQ400_PM_NLW=.*/export ACQ400_PM_NLW=${ACQ400_PM_NLW}/g" "$TARGET_FILE"
 
     sed -i -E "s/^PEERS=.*/PEERS=${PEERS}/" "$STAGE_DIR/mnt/local/sysconfig/site-1-peers"
     sed -i -E "s/%SR%/${SAMPLE_RATE}/g" "$STAGE_DIR/mnt/local/rc.user"
